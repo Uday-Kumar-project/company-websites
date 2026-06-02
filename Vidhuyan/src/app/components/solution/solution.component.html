@@ -1,189 +1,262 @@
-<app-navbar></app-navbar>
-<section class="hero">
-  <div class="hero-content">
-    <div class="left">
-      <h1>Complete Software Solutions for Education</h1>
+<!-- Hero Section -->
+<section class="solution-hero">
+  <div class="container hero-grid">
+    <div class="hero-info">
+      <span class="badge">Our Solutions</span>
+      <h1>Complete Educational ERP System</h1>
       <p>
-        Our integrated suite of tools covers every aspect of educational
-        institution management, from student enrollment to graduation.
+        From student admissions and fees management to live GPS tracking and LMS report cards, Vidhuyan provides a comprehensive cloud ERP to run your school.
       </p>
+      <button class="btn btn-primary btn-lg" (click)="openDemo()">
+        Book a Free Demo &rarr;
+      </button>
     </div>
-
-    <div class="right">
-      <img src="/software.jpeg" alt="photo">
+    <div class="hero-visual">
+      <img src="software.jpeg" alt="Software dashboards illustration" class="hero-img" />
     </div>
   </div>
 </section>
 
-<section class="solutions">
-  <h2>Our Solutions</h2>
-  <p>Comprehensive tools designed specifically for educational institutions</p>
- 
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>Learning Management System</h3><br>
-      <p>Complete LMS with course creation,content delivery.assignments,quizzes,and grade management.</p>
-       <ul>
-        <p>Interactive course builder</p>
-       <p>Assignment & quiz tools</p>
-       <p>Grade management</p>
-       <p>Student progress traction</p>
-      </ul>
+<!-- Interactive Showcase Tabs Section -->
+<section class="showcase-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-secondary">Explore Modules</span>
+      <h2>Powerful Features Tailored for Success</h2>
+      <p>Click on the modules below to see how Vidhuyan streamlines operations across your school campus.</p>
     </div>
 
-    <div class="card">
-      <h3>Student Information System</h3><br>
-      <p>Centralized platform for managing student data, enrollment, attendance, and academic records.</p>
-       <ul>
-        <p>Student enrollment & registration</p>
-        <p>Attendance tracking</p>
-        <p>Academic records management</p>
-        <p>Parent portal access</p>
-        </ul>
+    <!-- Tab Buttons -->
+    <div class="tab-buttons-container">
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'lms'" 
+        (click)="selectTab('lms')"
+      >
+        <span class="tab-icon">📖</span> LMS
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'sis'" 
+        (click)="selectTab('sis')"
+      >
+        <span class="tab-icon">👥</span> Student SIS
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'timetable'" 
+        (click)="selectTab('timetable')"
+      >
+        <span class="tab-icon">📅</span> Smart Timetable
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'fees'" 
+        (click)="selectTab('fees')"
+      >
+        <span class="tab-icon">💳</span> Fee Manager
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'transport'" 
+        (click)="selectTab('transport')"
+      >
+        <span class="tab-icon">🚌</span> Transport GPS
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'admissions'" 
+        (click)="selectTab('admissions')"
+      >
+        <span class="tab-icon">📝</span> Admissions
+      </button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="tab-content-panel fancy-card">
       
-    </div>
+      <!-- LMS -->
+      <div *ngIf="activeTab === 'lms'" class="tab-content-grid">
+        <div class="tab-text">
+          <h3>Learning Management System (LMS)</h3>
+          <p class="tab-desc">
+            Empower educators with comprehensive digital classroom tools to create lessons, deliver content, assess students, and track progress.
+          </p>
+          <ul class="feature-checklist">
+            <li><strong>Interactive Lesson Builder:</strong> Design rich courses with PDFs, videos, and worksheets.</li>
+            <li><strong>Online Homework & Quizzes:</strong> Assign homework and conduct automatic-grading online exams.</li>
+            <li><strong>NEP-Ready Skill Maps:</strong> Evaluate co-scholastic metrics and map vocational skills.</li>
+            <li><strong>Student Progress Tracking:</strong> Clear reports displaying performance indices and grade trends.</li>
+          </ul>
+          <button class="btn btn-primary" (click)="openDemo()">Request LMS Demo</button>
+        </div>
+        <div class="tab-bullets-icon">📚</div>
+      </div>
 
-    <div class="card">
-      <h3>Analytics & Reporting</h3><br>
-      <p>Powerful analytics tools to gain insights into student performance and institutional operations.</p>
-      <ul>
-        <p>Real-time dashboards
-</p>
-        <p>Custom report generation
-</p>
-        <p>Predictive analytics
-</p>
-        <p>Predictive analytics
-</p>
-      </ul>
-    </div>
+      <!-- SIS -->
+      <div *ngIf="activeTab === 'sis'" class="tab-content-grid">
+        <div class="tab-text">
+          <h3>Student Information System (SIS)</h3>
+          <p class="tab-desc">
+            A single source of truth for student registration, attendance tracking, behavior records, and digital academic files.
+          </p>
+          <ul class="feature-checklist">
+            <li><strong>Digital Enrollments:</strong> Centralize basic details, parents' information, and emergency contacts.</li>
+            <li><strong>RFID & Biometric Attendance:</strong> Integrate attendance devices to notify parents instantly on entry/exit.</li>
+            <li><strong>CCE Board Gradebooks:</strong> Fully compatible with CBSE, ICSE, and State Board templates.</li>
+            <li><strong>Integrated Parent Portal:</strong> Mobile app login for parents to review attendance and grades.</li>
+          </ul>
+          <button class="btn btn-primary" (click)="openDemo()">Request SIS Demo</button>
+        </div>
+        <div class="tab-bullets-icon">👥</div>
+      </div>
 
-    <div class="card">
-      <h3>Timetable Management</h3><br>
-<p>Automated timetable creation and management system for classes, rooms, and resources.</p>
-      <ul>
-      <p>Automated scheduling</p>
-      <p>Resource allocation</p>
-      <p>Conflict detection</p>
-      <p>Mobile access</p>
-      </ul>
-    </div>
+      <!-- Timetable -->
+      <div *ngIf="activeTab === 'timetable'" class="tab-content-grid">
+        <div class="tab-text">
+          <h3>Automated Timetable Management</h3>
+          <p class="tab-desc">
+            Reduce scheduling conflicts and save administrative effort with our smart scheduling algorithm.
+          </p>
+          <ul class="feature-checklist">
+            <li><strong>Conflict-Free Scheduling:</strong> Auto-assign rooms, classes, and teachers with zero overlaps.</li>
+            <li><strong>Teacher Substitution:</strong> Swap teachers instantly during absences and send alerts.</li>
+            <li><strong>Resource Allocation:</strong> Optimize utilization of labs, libraries, and playgrounds.</li>
+            <li><strong>Mobile Rosters:</strong> Let teachers and students access updated schedules on their devices.</li>
+          </ul>
+          <button class="btn btn-primary" (click)="openDemo()">Request Timetable Demo</button>
+        </div>
+        <div class="tab-bullets-icon">📅</div>
+      </div>
 
-    <div class="card">
-      <h3>Communication Hub</h3><br>
-      <p>Streamline communication between students, parents, teachers, and administrators.`</p>
-<ul>
-  <p>Instant messaging</p>
-  <p>Announcements & notifications</p>
-  <p>Email integration</p>
-  <p>Parent-teacher conferences</p>
-</ul>
-    </div>
+      <!-- Fees -->
+      <div *ngIf="activeTab === 'fees'" class="tab-content-grid">
+        <div class="tab-text">
+          <h3>FinTech Fee & Accounts Manager</h3>
+          <p class="tab-desc">
+            Collect fees digitally, generate custom vouchers, and send automated fee reminders directly to parents.
+          </p>
+          <ul class="feature-checklist">
+            <li><strong>UPI & Netbanking Integration:</strong> Secured online fee payment gateways (Razorpay, PayU).</li>
+            <li><strong>Custom Fee Structures:</strong> Flexible options for terms, installments, transport, and hostels.</li>
+            <li><strong>RTE & Scholarship Management:</strong> Handle concessions, government schemes, and waivers.</li>
+            <li><strong>Auto Reminders:</strong> Remind parents about due dates via WhatsApp to reduce late payments.</li>
+          </ul>
+          <button class="btn btn-primary" (click)="openDemo()">Request Fee Demo</button>
+        </div>
+        <div class="tab-bullets-icon">💳</div>
+      </div>
 
-  <div class="card">
-      <h3>Admissions Management</h3><br>
-      <p>Simplify the admissions process from application to enrollment with digital workflows.</p>
-    <ul>
-      <p>Online applications</p>
-      <p>Document management</p>
-      <p>Application tracking</p>
-      <p>Automated workflows</p>
-    </ul>
+      <!-- Transport -->
+      <div *ngIf="activeTab === 'transport'" class="tab-content-grid">
+        <div class="tab-text">
+          <h3>Smart Transport Tracking</h3>
+          <p class="tab-desc">
+            Keep student transits safe with live bus tracking, driver data compliance, and smart proximity notifications.
+          </p>
+          <ul class="feature-checklist">
+            <li><strong>Live GPS Bus Tracking:</strong> School administrators can view live buses on a central dashboard.</li>
+            <li><strong>WhatsApp Proximity Alerts:</strong> Auto-alert parents when the bus is 1km away from their pickup point.</li>
+            <li><strong>Driver Database:</strong> Keep track of licenses, verification papers, and contact info.</li>
+            <li><strong>Boarding Log:</strong> Verify students boarding the bus using RFID swipe technology.</li>
+          </ul>
+          <button class="btn btn-primary" (click)="openDemo()">Request Transport Demo</button>
+        </div>
+        <div class="tab-bullets-icon">🚌</div>
+      </div>
+
+      <!-- Admissions -->
+      <div *ngIf="activeTab === 'admissions'" class="tab-content-grid">
+        <div class="tab-text">
+          <h3>Online Admissions & Workflows</h3>
+          <p class="tab-desc">
+            Convert your admission inquiries into active enrollments with paperless application workflows.
+          </p>
+          <ul class="feature-checklist">
+            <li><strong>Online Application Portal:</strong> Enable parents to apply, upload files, and pay inquiry fees.</li>
+            <li><strong>Document Verification:</strong> Review TC, birth certificates, and Aadhar details on screen.</li>
+            <li><strong>Automated SMS Alerts:</strong> Update parents on selection milestones, test schedules, and seats.</li>
+            <li><strong>Enquiry CRM:</strong> Track and follow up with potential applicants to optimize seat occupancy.</li>
+          </ul>
+          <button class="btn btn-primary" (click)="openDemo()">Request Admissions Demo</button>
+        </div>
+        <div class="tab-bullets-icon">📝</div>
+      </div>
+
+    </div>
   </div>
- </div>
 </section>
 
-<section class="benefits">
-  <h2>Why Choose Vidhuyan?</h2><br>
-  <p>Our platform delivers measurable benefits to your insitution</p>
-
-  <div class="benefit-grid">
-    <div>
-      <h3>Increased Efficiency</h3><br>
-      <p>Automate routine tasks and  free up time for what matters most - education.</p>
+<!-- Benefits Grid Section -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Value Proposition</span>
+      <h2>Measurable Impact on Your School</h2>
+      <p>Vidhuyan helps schools operate with maximum efficiency and high parent satisfaction.</p>
     </div>
 
-    <div>
-      <h3>Better Insights</h3><br>
-      <p>Make data-driven decisions with comprehensive analytics and reporting.</p>
-    </div>
+    <div class="card-grid">
+      <div class="fancy-card">
+        <h3>⚡ 80% Faster Processing</h3>
+        <p>Automate report cards, timetable scheduling, and parent announcements to save admin hours.</p>
+      </div>
+      
+      <div class="fancy-card">
+        <h3>💰 95% Digital Fee Collection</h3>
+        <p>Reduce cash transactions and tracking stress with automated installment logs and UPI payment portals.</p>
+      </div>
 
-    <div>
-      <h3>Enhanced Collaboration</h3><br>
-      <p>Foster better communcation between all stakeholder in the education system.</p>
-    </div>
+      <div class="fancy-card">
+        <h3>🛡️ Enterprise Security</h3>
+        <p>Your institutional data, fee history, and student records are protected by bank-level encryption.</p>
+      </div>
 
-    <div>
-      <h3>Scalable Platform</h3><br>
-      <p>Grow your institution with software that scales with your needs.</p>
+      <div class="fancy-card">
+        <h3>🎯 100% Academic Compliance</h3>
+        <p>Keep your curricula aligned with NEP 2020 formats, state boards, and CBSE guidelines.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="future">
-  <div class="future-content">
-    <img src="study.jpeg" alt="Security">
-
-    <div>
+<!-- Cloud Architecture Info -->
+<section class="future-section">
+  <div class="container future-grid">
+    <div class="future-visual">
+      <img src="study.jpeg" alt="Teacher using software platform" class="future-img" />
+    </div>
+    <div class="future-info">
+      <span class="badge badge-secondary">Technical Excellence</span>
       <h2>Built for the Future of Education</h2>
+      
+      <div class="feat-bullet">
+        <h4>☁️ Cloud-Based Platform</h4>
+        <p>Access administration tools and grades from any device, anywhere with our high-speed cloud infrastructure.</p>
+      </div>
 
-      <h4>Cloud-Based Platform</h4>
-      <p>Access your data anytime, anywhere.</p>
+      <div class="feat-bullet">
+        <h4>🔒 Bank-Level Security</h4>
+        <p>All user accounts feature multi-factor login options, automated daily backups, and strict data confidentiality controls.</p>
+      </div>
 
-      <h4>Enterprise Security</h4>
-      <p>Bank-level encryption and compliance.</p>
+      <div class="feat-bullet">
+        <h4>📞 24/7 Dedicated Indian Support</h4>
+        <p>Get priority help through call, email, or local chat. We provide full on-site staff training during setup.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <h2>Ready to See It in Action?</h2>
-  <p>Schedule a personalized demo.</p>
-
-  <button>Request a Demo</button>
+<!-- CTA Booking -->
+<section class="cta-section">
+  <div class="container cta-container">
+    <div class="cta-content">
+      <h2>Upgrade Your School Management Today</h2>
+      <p>Unlock class automation, payment compliance, and safety modules designed for Indian schools.</p>
+      <button class="btn btn-accent btn-lg" (click)="openDemo()">
+        Book a Free Live Demo &rarr;
+      </button>
+    </div>
+  </div>
 </section>
-<!--footer-->
-
-<footer>
-  <div class="footer-container">
-
-    <div>
-      <h3>Vidhuyan</h3>
-      <p>
-        Empowering educational institutions with innovative software solutions to enhance learning experiences and streamline administrative processes.
-      </p>
-
-      <p>📧 info&#64;vidhuyan.com</p>
-      <p>📞 +1 (555) 123-4567</p>
-      <p>📍 123 Education Lane, Tech City</p>
-    </div>
-
-    <div>
-      <h3>Quick Links</h3>
-      <ul>
-        <li>Home</li>
-        <li>About</li>
-        <li>Solutions</li>
-        <li>Contact</li>
-      </ul>
-    </div>
-
-    <div>
-      <h3>Solutions</h3>
-      <ul>
-        <li>Student Management</li>
-        <li>Learning Platform</li>
-        <li>Analytics & Reports</li>
-        <li>Parent Portal</li>
-      </ul>
-    </div>
-
-  </div>
-
-  <div class="copyright">
-    © 2026 Vidhuyan. All rights reserved.
-  </div>
-</footer>
-

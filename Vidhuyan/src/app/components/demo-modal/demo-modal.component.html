@@ -1,0 +1,231 @@
+<div class="modal-overlay" [class.active]="isOpen" (click)="closeModal()">
+  <div class="modal-container" [class.active]="isOpen" (click)="$event.stopPropagation()">
+    
+    <!-- Close Button -->
+    <button class="modal-close-btn" (click)="closeModal()">&times;</button>
+
+    <!-- FORM STATE -->
+    <div *ngIf="!isSubmitted" class="modal-content">
+      <div class="modal-header">
+        <span class="badge badge-secondary">Experience Vidhuyan</span>
+        <h2>Schedule a Live Demo</h2>
+        <p>Get a personalized 1-on-1 walkthrough of our modules with our ed-tech experts.</p>
+      </div>
+
+      <form #demoForm="ngForm" (ngSubmit)="onSubmit(demoForm)" class="demo-booking-form">
+        <div class="form-row-2">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="name">Your Name *</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              class="form-input" 
+              required 
+              placeholder="e.g. Rahul Sharma"
+              [(ngModel)]="formData.name" 
+              #nameInput="ngModel"
+            />
+            <div class="error-text" *ngIf="nameInput.invalid && nameInput.touched">
+              Name is required
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Work Email *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-input" 
+              required 
+              email
+              placeholder="e.g. rahul@school.com"
+              [(ngModel)]="formData.email" 
+              #emailInput="ngModel"
+            />
+            <div class="error-text" *ngIf="emailInput.invalid && emailInput.touched">
+              Enter a valid email address
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              class="form-input" 
+              required 
+              pattern="^[0-9-+s()]*$"
+              placeholder="e.g. +91 98765 43210"
+              [(ngModel)]="formData.phone" 
+              #phoneInput="ngModel"
+            />
+            <div class="error-text" *ngIf="phoneInput.invalid && phoneInput.touched">
+              Valid phone number is required
+            </div>
+          </div>
+
+          <!-- School Name -->
+          <div class="form-group">
+            <label for="schoolName">School Name *</label>
+            <input 
+              type="text" 
+              id="schoolName" 
+              name="schoolName" 
+              class="form-input" 
+              required 
+              placeholder="e.g. St. Xaviers International"
+              [(ngModel)]="formData.schoolName" 
+              #schoolInput="ngModel"
+            />
+            <div class="error-text" *ngIf="schoolInput.invalid && schoolInput.touched">
+              School Name is required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <!-- School Size -->
+          <div class="form-group">
+            <label for="schoolSize">Estimated Student Count *</label>
+            <select 
+              id="schoolSize" 
+              name="schoolSize" 
+              class="form-input" 
+              required 
+              [(ngModel)]="formData.schoolSize"
+              #sizeInput="ngModel"
+            >
+              <option value="" disabled selected>Select size...</option>
+              <option value="under-500">Under 500 students</option>
+              <option value="500-1500">500 - 1500 students</option>
+              <option value="1500-3000">1500 - 3000 students</option>
+              <option value="above-3000">Above 3000 students</option>
+            </select>
+            <div class="error-text" *ngIf="sizeInput.invalid && sizeInput.touched">
+              Select student count range
+            </div>
+          </div>
+
+          <!-- Curriculum -->
+          <div class="form-group">
+            <label for="curriculum">Board/Affiliation *</label>
+            <select 
+              id="curriculum" 
+              name="curriculum" 
+              class="form-input" 
+              required 
+              [(ngModel)]="formData.curriculum"
+              #boardInput="ngModel"
+            >
+              <option value="" disabled selected>Select board...</option>
+              <option value="CBSE">CBSE</option>
+              <option value="ICSE">ICSE / CISCE</option>
+              <option value="State-Board">State Board</option>
+              <option value="IB-IGCSE">IB / Cambridge</option>
+              <option value="Multiple">Multiple Boards</option>
+            </select>
+            <div class="error-text" *ngIf="boardInput.invalid && boardInput.touched">
+              Select school board affiliation
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <!-- Preferred Date -->
+          <div class="form-group">
+            <label for="preferredDate">Preferred Date *</label>
+            <input 
+              type="date" 
+              id="preferredDate" 
+              name="preferredDate" 
+              class="form-input" 
+              required 
+              [(ngModel)]="formData.preferredDate"
+              #dateInput="ngModel"
+            />
+            <div class="error-text" *ngIf="dateInput.invalid && dateInput.touched">
+              Select preferred date
+            </div>
+          </div>
+
+          <!-- Preferred Time -->
+          <div class="form-group">
+            <label for="preferredTime">Preferred Time Slot *</label>
+            <select 
+              id="preferredTime" 
+              name="preferredTime" 
+              class="form-input" 
+              required 
+              [(ngModel)]="formData.preferredTime"
+              #timeInput="ngModel"
+            >
+              <option value="" disabled selected>Select slot...</option>
+              <option value="Morning">Morning (10:00 AM - 12:30 PM)</option>
+              <option value="Afternoon">Afternoon (1:30 PM - 4:00 PM)</option>
+              <option value="Evening">Evening (4:00 PM - 6:30 PM)</option>
+            </select>
+            <div class="error-text" *ngIf="timeInput.invalid && timeInput.touched">
+              Select time slot
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="btn btn-primary btn-block" 
+          [disabled]="demoForm.invalid"
+        >
+          Confirm Demo Booking &rarr;
+        </button>
+      </form>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div *ngIf="isSubmitted" class="success-screen">
+      <div class="success-icon-wrap">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <h2>Demo Scheduled Successfully!</h2>
+      <p class="success-msg">
+        Thank you, <strong>{{ formData.name }}</strong>! We have scheduled a personalized demo for <strong>{{ formData.schoolName }}</strong>.
+      </p>
+
+      <div class="appointment-summary">
+        <div class="summary-item">
+          <span class="lbl">📆 Date</span>
+          <span class="val">{{ formData.preferredDate }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="lbl">⏰ Time Slot</span>
+          <span class="val">{{ formData.preferredTime }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="lbl">📚 Board Type</span>
+          <span class="val">{{ formData.curriculum }}</span>
+        </div>
+      </div>
+
+      <p class="follow-up-info">
+        A calendar invitation along with a Google Meet link has been sent to <strong>{{ formData.email }}</strong>. Our product consultant will call you at <strong>{{ formData.phone }}</strong> for pre-demo alignment.
+      </p>
+
+      <button class="btn btn-primary" (click)="closeModal()">
+        Back to Website
+      </button>
+    </div>
+
+  </div>
+</div>
