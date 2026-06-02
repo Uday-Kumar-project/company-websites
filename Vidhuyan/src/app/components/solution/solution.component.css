@@ -1,0 +1,135 @@
+.hero {
+  padding: 80px 10%;
+  background: #f5f9ff;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero img {
+  width: 450px;
+  border-radius: 10px;
+}
+
+.left h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.left p {
+  color: #666;
+}
+
+.solutions {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.benefits {
+  background: #f7f7f7;
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.future {
+  padding: 80px 10%;
+}
+
+.future-content {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.future img {
+  width: 500px;
+  border-radius: 10px;
+}
+
+.cta {
+  background: linear-gradient(to right,#2563eb,#3b82f6);
+  color: white;
+  text-align: center;
+  padding: 80px;
+}
+
+.cta button {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+}
+footer {
+  background: #111827;
+  color: white;
+  padding: 60px 10%;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-container ul {
+  list-style: none;
+}
+.footer-container p{
+  line-height: 40px;
+  max-width: 500px;
+}
+.footer-container li {
+  margin-bottom: 10px;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+@media(max-width:768px) {
+
+  .story-section,
+  .footer-container {
+    flex-direction: column;
+  }
+
+  .mission-vision,
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1,
+  .join-team h2 {
+    font-size: 2rem;
+  }
+}

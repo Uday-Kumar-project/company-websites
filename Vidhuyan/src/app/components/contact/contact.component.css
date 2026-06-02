@@ -1,0 +1,145 @@
+
+.contact-hero {
+  background: #eef6ff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.contact-hero h1 {
+  font-size: 56px;
+  margin-bottom: 20px;
+}
+
+.contact-hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #666;
+}
+
+.contact-container {
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+.contact-form,
+.contact-info {
+  padding: 0%;
+  
+  
+
+}
+
+.contact-form h2,
+.contact-info h2 {
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 15px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.info-box {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.demo-card {
+  background: #f7f9fc;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.map-section {
+  padding: 0 8% 80px;
+}
+
+.map-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.map-placeholder {
+  height: 350px;
+  background: #f2f2f2;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+footer {
+  background: #111827;
+  color: white;
+  padding: 60px 10%;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-container ul {
+  list-style: none;
+}
+
+.footer-container p{
+  line-height: 40px;
+  max-width: 500px;
+}
+.footer-container li {
+  margin-bottom: 10px;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+@media(max-width:768px) {
+
+  .story-section,
+  .footer-container {
+    flex-direction: column;
+  }
+
+  .mission-vision,
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1,
+  .join-team h2 {
+    font-size: 2rem;
+  }
+}
