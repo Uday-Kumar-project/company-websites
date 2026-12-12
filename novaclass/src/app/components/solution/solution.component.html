@@ -1,0 +1,301 @@
+<!-- Hero Section -->
+<section class="solution-hero">
+  <div class="container hero-grid">
+    <div class="hero-info">
+      <span class="badge">Enterprise Cloud ERP</span>
+      <h1>Complete Educational ERP System</h1>
+      <p>
+        From student admissions and locked fee structures to syllabus tracking, hostel allocations, and instant live
+        alerts, NovaClass (novaclass.in) delivers 14 robust modules built for modern institutions.
+      </p>
+      <button class="btn btn-primary btn-lg" (click)="openDemo()">
+        Book a Free Demo &rarr;
+      </button>
+    </div>
+    <div class="hero-visual">
+      <img src="mob_web_app.png" alt="NovaClass dashboard illustration" class="hero-img" />
+    </div>
+  </div>
+</section>
+
+<!-- Sharp Vector Icon Reusable Template -->
+<ng-template #moduleIcon let-id="id">
+  <ng-container [ngSwitch]="id">
+    <svg *ngSwitchCase="'auth'" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    <svg *ngSwitchCase="'ums'" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <svg *ngSwitchCase="'academics'" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10M6 14h6"/></svg>
+    <svg *ngSwitchCase="'attendance'" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/></svg>
+    <svg *ngSwitchCase="'finance'" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M7 15h2"/></svg>
+    <svg *ngSwitchCase="'payroll'" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M12 12v3M10 13.5h4"/></svg>
+    <svg *ngSwitchCase="'hostel'" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/><path d="M9 9h1M9 13h1M9 17h1"/></svg>
+    <svg *ngSwitchCase="'inventory'" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+    <svg *ngSwitchCase="'leave'" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+    <svg *ngSwitchCase="'helpdesk'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" x2="9.17" y1="4.93" y2="9.17"/><line x1="14.83" x2="19.07" y1="14.83" y2="19.07"/><line x1="14.83" x2="19.07" y1="9.17" y2="4.93"/><line x1="14.83" x2="9.17" y1="14.83" y2="19.07"/></svg>
+    <svg *ngSwitchCase="'events'" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><polygon points="12 12 13 14 15 14 13.5 15.5 14 17.5 12 16 10 17.5 10.5 15.5 9 14 11 14 12 12"/></svg>
+    <svg *ngSwitchCase="'notifications'" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    <svg *ngSwitchCase="'documents'" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+    <svg *ngSwitchCase="'cross-platform'" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+    <svg *ngSwitchDefault viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+  </ng-container>
+</ng-template>
+
+<!-- Interactive Showcase Tabs Section -->
+<section class="showcase-section" id="modules-showcase">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-secondary">Explore 14 Core Modules</span>
+      <h2>Powerful Features Tailored for Institutional Excellence</h2>
+      <p>Select any module below to inspect the exact workflows, role access controls, and features implemented across NovaClass.</p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="category-filter-container">
+      <button 
+        *ngFor="let cat of categories" 
+        class="cat-pill" 
+        [class.active]="selectedCategory === cat"
+        (click)="setCategory(cat)"
+      >
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="tab-buttons-container">
+      <button 
+        *ngFor="let mod of filteredModules" 
+        class="tab-btn" 
+        [class.active]="activeTab === mod.id" 
+        (click)="selectTab(mod.id)"
+      >
+        <span class="tab-svg-icon">
+          <ng-container *ngTemplateOutlet="moduleIcon; context: { id: mod.id }"></ng-container>
+        </span>
+        <span>{{ mod.shortName }}</span>
+      </button>
+    </div>
+
+    <!-- Active Tab Content Panel -->
+    <div class="tab-content-panel fancy-card">
+      <div class="tab-content-grid">
+        <div class="tab-text">
+          <div class="tab-meta-header">
+            <span class="tab-category-badge">{{ activeModule.category }}</span>
+          </div>
+          <h3>{{ activeModule.name }}</h3>
+          <p class="tab-tagline">{{ activeModule.tagline }}</p>
+          <p class="tab-desc">{{ activeModule.description }}</p>
+
+          <!-- Roles Pill Row -->
+          <div class="roles-row">
+            <span class="roles-label">Role Access:</span>
+            <span *ngFor="let role of activeModule.roles" class="role-tag">{{ role }}</span>
+          </div>
+
+          <!-- Feature Checklist -->
+          <ul class="feature-checklist">
+            <li *ngFor="let feat of activeModule.features">
+              <strong>{{ feat.title }}:</strong> {{ feat.description }}
+            </li>
+          </ul>
+
+          <button class="btn btn-primary" (click)="openDemo()">
+            Request {{ activeModule.shortName }} Walkthrough &rarr;
+          </button>
+        </div>
+
+        <div class="tab-side-visual">
+          <div class="tab-badge-icon-box">
+            <ng-container *ngTemplateOutlet="moduleIcon; context: { id: activeModule.id }"></ng-container>
+          </div>
+          <div class="side-stats-box">
+            <h5>Production Ready</h5>
+            <p>{{ activeModule.features.length }} verified feature capabilities deployed in this module.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- UNAVAILABLE FEATURE (COMMENTED OUT AS PER SPECIFICATION): Transport GPS -->
+    <!-- ========================================================================= -->
+    <!--
+    <div class="unavailable-feature-block">
+      <h3>Smart Transport Tracking</h3>
+      <p>Live GPS bus tracking, WhatsApp proximity alerts, driver database, and RFID swipe boarding logs.</p>
+    </div>
+    -->
+
+    <!-- ========================================================================= -->
+    <!-- UNAVAILABLE FEATURE (COMMENTED OUT AS PER SPECIFICATION): Biometric Gates -->
+    <!-- ========================================================================= -->
+    <!--
+    <div class="unavailable-feature-block">
+      <h3>Hardware RFID & Biometric Turnstiles</h3>
+      <p>Physical biometric fingerprint scanners and RFID turnstile hardware integrations.</p>
+    </div>
+    -->
+
+  </div>
+</section>
+
+<!-- Full 14-Module Architecture Matrix Directory -->
+<section class="matrix-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Architecture Matrix</span>
+      <h2>All 14 Implemented Modules at a Glance</h2>
+      <p>Explore the comprehensive, interconnected ecosystem powering our school ERP.</p>
+    </div>
+
+    <div class="matrix-grid">
+      <div 
+        *ngFor="let mod of modules" 
+        class="matrix-card" 
+        [class.active-matrix-card]="activeTab === mod.id"
+        (click)="selectTab(mod.id)"
+      >
+        <div>
+          <div class="matrix-card-top">
+            <div class="matrix-icon-box">
+              <ng-container *ngTemplateOutlet="moduleIcon; context: { id: mod.id }"></ng-container>
+            </div>
+            <div>
+              <span class="tab-category-badge" style="font-size: 0.65rem; padding: 2px 8px;">{{ mod.category }}</span>
+              <h4 class="matrix-card-title">{{ mod.shortName }}</h4>
+            </div>
+          </div>
+          <p class="matrix-card-desc">{{ mod.tagline }}</p>
+
+          <ul class="matrix-card-feat-list">
+            <li *ngFor="let f of mod.features.slice(0, 3)">{{ f.title }}</li>
+            <li *ngIf="mod.features.length > 3" style="color: var(--muted); font-style: italic;">
+              +{{ mod.features.length - 3 }} more capabilities
+            </li>
+          </ul>
+        </div>
+
+        <span class="matrix-card-btn">Inspect Detailed Workflows &rarr;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Grid Section -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Value Proposition</span>
+      <h2>Measurable Impact on Your School</h2>
+      <p>NovaClass helps schools operate with maximum efficiency and high stakeholder satisfaction.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="fancy-card">
+        <div class="fancy-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <h3>80% Faster Processing</h3>
+        <p>Automate report cards, timetable scheduling, and parent announcements to save hundreds of administrative hours.</p>
+      </div>
+      
+      <div class="fancy-card">
+        <div class="fancy-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <h3>100% Audited Fee Reconciliation</h3>
+        <p>Eliminate manual reconciliation errors with locked fee structures, audited concession logs, and instant PDF receipts.</p>
+      </div>
+
+      <div class="fancy-card">
+        <div class="fancy-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3>Multi-Tenant Data Isolation</h3>
+        <p>Your institutional records, student profiles, and financials are guarded by tenant-isolated databases and token encryption.</p>
+      </div>
+
+      <div class="fancy-card">
+        <div class="fancy-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+        </div>
+        <h3>Instant Live Notifications</h3>
+        <p>Keep parents, teachers, and students in sync with live push notifications and a convenient multi-child switcher.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cloud Architecture Info -->
+<section class="future-section">
+  <div class="container future-grid">
+    <div class="future-visual">
+      <img src="study.jpeg" alt="Educator using NovaClass ERP platform" class="future-img" />
+    </div>
+    <div class="future-info">
+      <span class="badge badge-secondary">Modern Cloud Platform</span>
+      <h2>Built for the Future of Education</h2>
+      
+      <div class="feat-bullet">
+        <div class="feat-bullet-header">
+          <div class="bullet-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+          </div>
+          <h4>Multi-Branch Cloud Architecture</h4>
+        </div>
+        <p>Complete data separation and dedicated storage per school branch ensure supreme confidentiality, speed, and reliability.</p>
+      </div>
+
+      <div class="feat-bullet">
+        <div class="feat-bullet-header">
+          <div class="bullet-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h4>Role-Based Privacy & Session Security</h4>
+        </div>
+        <p>Tailored access permissions for each role, Google Single Sign-On, and continuous encrypted session protection.</p>
+      </div>
+
+      <div class="feat-bullet">
+        <div class="feat-bullet-header">
+          <div class="bullet-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </div>
+          <h4>Dynamic Digital PDF Generation</h4>
+        </div>
+        <p>Pre-configured templates dynamically render instant, print-ready PDFs for fee receipts, student report cards, and official documents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Booking -->
+<section class="cta-section">
+  <div class="container cta-container">
+    <div class="cta-content">
+      <h2>Upgrade Your School Management Today</h2>
+      <p>Unlock class automation, audited fee compliance, and seamless collaboration designed for modern institutions.</p>
+      <button class="btn btn-accent btn-lg" (click)="openDemo()">
+        Book a Free Live Demo &rarr;
+      </button>
+    </div>
+  </div>
+</section>

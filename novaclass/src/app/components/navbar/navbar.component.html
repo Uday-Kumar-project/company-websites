@@ -1,0 +1,77 @@
+<header class="header-wrapper">
+  <!-- Top Direct Login Bar -->
+  <!-- <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-bar-left">
+        <span class="pulse-dot"></span>
+        <span class="top-bar-badge">Cloud ERP</span>
+        <span class="top-bar-text">NovaClass School Management Platform &bull; novaclass.in</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="https://app.novaclass.in" target="_blank" rel="noopener noreferrer" class="top-login-link">
+          <svg class="top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          <span>Sign In to School Portal</span> &rarr;
+        </a>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Main Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+
+      <!-- Logo -->
+      <div class="logo" routerLink="/">
+        <img src="company_logo.png" alt="NovaClass Logo" class="company-logo" />
+      </div>
+
+      <!-- Mobile Hamburger Toggle Button -->
+      <button class="menu-toggle" [class.open]="isMenuOpen" (click)="toggleMenu()" aria-label="Toggle navigation menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <!-- Navigation Menu Wrapper -->
+      <div class="nav-menu-wrapper" [class.open]="isMenuOpen">
+        <ul class="nav-links">
+          <li>
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+              (click)="closeMenu()">Home</a>
+          </li>
+          <li>
+            <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+          </li>
+          <li>
+            <a routerLink="/solution" routerLinkActive="active" (click)="closeMenu()">Solution</a>
+          </li>
+          <li>
+            <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+          </li>
+        </ul>
+
+        <!-- Navigation Actions: Login Button + Demo CTA -->
+        <div class="nav-actions">
+          <a href="https://dxb46ctiqpq0w.cloudfront.net" target="_blank" rel="noopener noreferrer" class="btn btn-login"
+            (click)="closeMenu()">
+            <svg class="login-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            <span>Login</span>
+          </a>
+          <button class="btn btn-accent btn-nav-cta" (click)="openDemo(); closeMenu()">
+            Schedule a Demo
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+</header>
